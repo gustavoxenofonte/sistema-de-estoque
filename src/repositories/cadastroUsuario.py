@@ -9,7 +9,6 @@ class CadastroUsuario:
         self.username, self.email, self.hash = self.usuario.retorna_atributos() 
 
     def cadastrar_usuario(self):
-        # lembrar de ver o nome do banco
         conexao = sqlite3.connect(f'src/database/{self.nome_banco}.db')
         cursor = sqlite3.Cursor(conexao)
 

@@ -9,7 +9,6 @@ class CadastroProduto:
         self.nome, self.preco = self.produto.retorna_atributos()
 
     def cadastrar_produto(self):
-        # lembrar de ver o nome do banco
         conexao = sqlite3.connect(f'src/database/{self.nome_banco}.db')
         cursor = sqlite3.Cursor(conexao)
         cursor.execute(f'''INSERT INTO produtos (nome, preco) VALUES (
