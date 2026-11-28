@@ -63,3 +63,6 @@ class Usuario:
             return True
         else:
             return False 
+
+    def retorna_atributos(self):
+        return [self.username, self.email, self.senha]

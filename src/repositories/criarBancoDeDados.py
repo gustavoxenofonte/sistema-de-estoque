@@ -14,4 +14,13 @@ def criar_banco_de_dados(nome):
                     preco FLOAT NOT NULL
                     )''')
 
+    # Tabela usuario
+
+    cursor.execute('''CREATE TABLE IF NOT EXISTS usuarios (
+                    id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
+                    username TEXT NOT NULL UNIQUE,
+                    email TEXT NOT NULL UNIQUE,
+                    hash TEXT NOT NULL
+                    )''')
+
     conexao.commit()

@@ -1,2 +1,3 @@
 from repositories.cadastroProduto import CadastroProduto
+from repositories.cadastroUsuario import CadastroUsuario
 from repositories.criarBancoDeDados import criar_banco_de_dados
