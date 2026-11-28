@@ -1,5 +1,6 @@
 from hashlib import sha256
 from pwinput import pwinput
+from re import match
 
 class Usuario:
     def __init__(self, username: str, email: str, senha:str = None):
@@ -31,10 +32,12 @@ class Usuario:
 
     @email.setter
     def email(self, novo_email: str):
-        if isinstance(novo_email, str) and '@' in novo_email:
-            self.__email = novo_email
+        # Validação usando regex
+        padrao = r"^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$"
+        if match(padrao, novo_email):
+            return True
         else:
-            raise Exception
+            raise ValueError
 
     @property
     def senha(self):
