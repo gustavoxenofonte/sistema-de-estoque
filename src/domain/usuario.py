@@ -7,14 +7,7 @@ class Usuario:
         self.username = username
         self.email = email
         self.id = id
-        if senha is None:
-            senha = self.pede_senha()
-            if senha is False:
-                raise ValueError ("Senha invalida")
-            else:
-                self.__senha = sha256(senha.encode('utf-8')).hexdigest()  
-        else:
-            pass
+        self.senha = senha
 
     @property
     def username(self):
@@ -43,6 +36,17 @@ class Usuario:
     @property
     def senha(self):
         return self.__senha
+
+    @senha.setter
+    def senha(self, nova_senha):
+        if nova_senha is None:
+            nova_senha = self.pede_senha()
+            if nova_senha is False:
+                raise ValueError ("Senha invalida")
+            else:
+                self.__senha = sha256(nova_senha.encode('utf-8')).hexdigest()  
+        else:
+            pass
 
     def pede_senha(self):
         tentativas = 0
