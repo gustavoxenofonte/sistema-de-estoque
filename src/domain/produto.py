@@ -36,7 +36,7 @@ class Produto:
 
     
     def retorna_atributos(self):
-        return [self.nome, self.preco]
+        return [self.nome, self.preco, self.id]
 
     @classmethod
     def from_row(cls, linha):

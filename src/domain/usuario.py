@@ -12,7 +12,7 @@ class Usuario:
             if senha is False:
                 raise ValueError ("Senha invalida")
             else:
-                self.__hash = sha256(senha.encode('utf-8')).hexdigest()  
+                self.__senha = sha256(senha.encode('utf-8')).hexdigest()  
         else:
             pass
 
@@ -36,13 +36,13 @@ class Usuario:
         # Validação usando regex
         padrao = r"^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$"
         if match(padrao, novo_email):
-            return True
+            self.__email = novo_email
         else:
             raise ValueError
 
     @property
     def senha(self):
-        return self.__hash
+        return self.__senha
 
     def pede_senha(self):
         tentativas = 0
@@ -69,4 +69,13 @@ class Usuario:
             return False 
 
     def retorna_atributos(self):
-        return [self.username, self.email, self.senha]
+        return [self.username, self.email, self.senha, self.id]
+
+    @classmethod
+    def from_row(cls, linha):
+        return cls (
+            id=linha["id"],
+            username=linha["username"],
+            email=linha["email"],
+            senha=linha["senha"]
+        )

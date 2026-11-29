@@ -6,16 +6,16 @@ class CadastroUsuario:
     def __init__(self, usuario: Usuario, nome_banco: str):
         self.usuario = usuario
         self.nome_banco = nome_banco
-        self.username, self.email, self.hash = self.usuario.retorna_atributos() 
+        self.username, self.email, self.senha, self.id = self.usuario.retorna_atributos() 
 
     def cadastrar_usuario(self):
         conexao = sqlite3.connect(f'src/database/{self.nome_banco}.db')
         cursor = sqlite3.Cursor(conexao)
 
-        cursor.execute(f'''INSERT INTO usuarios (username, email, hash) VALUES (
+        cursor.execute(f'''INSERT INTO usuarios (username, email, senha) VALUES (
                         "{self.username}",
                         "{self.email}",
-                        "{self.hash}"
+                        "{self.senha}"
                         )''')
 
         conexao.commit()

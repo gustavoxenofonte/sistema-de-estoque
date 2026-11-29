@@ -20,7 +20,7 @@ def criar_banco_de_dados(nome):
                     id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
                     username TEXT NOT NULL UNIQUE,
                     email TEXT NOT NULL UNIQUE,
-                    hash TEXT NOT NULL
+                    senha TEXT NOT NULL
                     )''')
 
     conexao.commit()
