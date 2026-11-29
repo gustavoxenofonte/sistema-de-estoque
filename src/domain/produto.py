@@ -1,10 +1,11 @@
 class Produto:
-    def __init__(self, nome: str, preco: float):
+    def __init__(self, nome: str, preco: float, id: int = None):
         self.nome = nome
         self.preco = preco
+        self.id = id
 
     def __str__(self):
-        return f"Nome: {self.nome}, Preco: {self.preco}"
+        return f"{"-"*30}\nId: {self.id}\nNome: {self.nome}\nPreco: {self.preco}"
 
     @property
     def nome(self):
@@ -40,6 +41,7 @@ class Produto:
     @classmethod
     def from_row(cls, linha):
         return cls(
+            id=linha["id"],
             nome=linha["nome"],
             preco=linha["preco"]
         )

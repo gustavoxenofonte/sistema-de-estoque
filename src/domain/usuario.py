@@ -3,9 +3,10 @@ from pwinput import pwinput
 from re import match
 
 class Usuario:
-    def __init__(self, username: str, email: str, senha:str = None):
+    def __init__(self, username: str, email: str, senha:str = None, id:int = None):
         self.username = username
         self.email = email
+        self.id = id
         if senha is None:
             senha = self.pede_senha()
             if senha is False:
