@@ -3,6 +3,9 @@ class Produto:
         self.nome = nome
         self.preco = preco
 
+    def __str__(self):
+        return f"Nome: {self.nome}, Preco: {self.preco}"
+
     @property
     def nome(self):
         return self.__nome
@@ -33,3 +36,10 @@ class Produto:
     
     def retorna_atributos(self):
         return [self.nome, self.preco]
+
+    @classmethod
+    def from_row(cls, linha):
+        return cls(
+            nome=linha["nome"],
+            preco=linha["preco"]
+        )

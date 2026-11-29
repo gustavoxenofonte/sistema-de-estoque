@@ -24,4 +24,7 @@ def criar_banco_de_dados(nome):
                     )''')
 
     conexao.commit()
+
+    conexao.close()
+
     return nome
